@@ -30,7 +30,9 @@ class Room(BaseModel):
     """
 
     name: str
+    """Name of the room."""
     area_m2: float
+    """Area of the room in square meters."""
 
 
 class Apartment(BaseModel):

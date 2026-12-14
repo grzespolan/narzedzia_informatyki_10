@@ -28,8 +28,11 @@ class Manager:
         self.parameters = parameters
 
         self.apartments = {}
+        """Dictionary mapping apartment keys to Apartment instances."""
         self.tenants = {}
+        """Dictionary mapping tenant IDs to Tenant instances."""
         self.transfers = []
+        """List of all loaded financial transfers."""
         self.bills = []
         self.tenants_blacklist = []
         self.apartment_events = []
@@ -38,9 +41,11 @@ class Manager:
 
     def load_data(self):
         """Load data from JSON files specified in the parameters."""
-        self.apartments = Apartment.from_json_file(self.parameters.apartments_json_path)
+        self.apartments = Apartment.from_json_file(
+            self.parameters.apartments_json_path)
         self.tenants = Tenant.from_json_file(self.parameters.tenants_json_path)
-        self.transfers = Transfer.from_json_file(self.parameters.transfers_json_path)
+        self.transfers = Transfer.from_json_file(
+            self.parameters.transfers_json_path)
         self.bills = Bill.from_json_file(self.parameters.bills_json_path)
         self.tenants_blacklist = TenantBlacklistEntry.from_json_file(
             self.parameters.tenants_blacklist_json_path
@@ -193,7 +198,16 @@ class Manager:
         return total_deposits - total_due
 
     def get_annual_balance(self, year: int) -> float:
-        """Calculate the annual balance for a given year based on transfers and bills."""
+        """
+        Calculate the annual balance for a given year based on transfers and bills.
+        Args:
+        ----
+            year (int): The year for which to calculate the balance.
+
+        Returns:
+        -------
+            float: The annual balance.
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
@@ -244,9 +258,11 @@ class Manager:
                 and transfer.settlement_month is not None
             ):
                 agreement_from = self.tenants[transfer.tenant].date_agreement_from
-                agreement_from = datetime.strptime(agreement_from, "%Y-%m-%d").date()
+                agreement_from = datetime.strptime(
+                    agreement_from, "%Y-%m-%d").date()
                 agreement_to = self.tenants[transfer.tenant].date_agreement_to
-                agreement_to = datetime.strptime(agreement_to, "%Y-%m-%d").date()
+                agreement_to = datetime.strptime(
+                    agreement_to, "%Y-%m-%d").date()
                 if (transfer.settlement_year < agreement_from.year) or (
                     transfer.settlement_year > agreement_to.year
                 ):
