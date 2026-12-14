@@ -78,7 +78,21 @@ class Manager:
         return True
 
     def get_apartment(self, apartment_key: str) -> Apartment | None:
-        """Get an apartment by its key."""
+        """Get an apartment by its key.
+
+        Args:
+        ----
+            apartment_key (str): Key of the apartment to find.
+
+        Returns:
+        -------
+            Apartment | None: Apartment object if found, otherwise None.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_apartment("apart-polanka")
+        """
         return self.apartments.get(apartment_key, None)
 
     def get_apartment_costs(
@@ -198,8 +212,8 @@ class Manager:
         return total_deposits - total_due
 
     def get_annual_balance(self, year: int) -> float:
-        """
-        Calculate the annual balance for a given year based on transfers and bills.
+        """Calculate the annual balance for a given year based on transfers and bills.
+
         Args:
         ----
             year (int): The year for which to calculate the balance.
@@ -207,6 +221,11 @@ class Manager:
         Returns:
         -------
             float: The annual balance.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2025)
         """
         total_income = sum(
             transfer.amount_pln
@@ -243,7 +262,21 @@ class Manager:
         return True
 
     def check_tenant_blacklist(self, tenant_name: str) -> bool:
-        """Check if a tenant is in the blacklist."""
+        """Check if a tenant is in the blacklist.
+
+        Args:
+        ----
+            tenant_name (str): Full name of the tenant.
+
+        Returns:
+        -------
+            bool: True if the tenant is blacklisted, False otherwise.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.check_tenant_blacklist("Jan Pawlak")
+        """
         return any(
             entry for entry in self.tenants_blacklist if entry.tenant == tenant_name
         )
